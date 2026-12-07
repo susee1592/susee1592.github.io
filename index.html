@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suseendran Kandasamy | Staff Software Engineer</title>
+<meta name="description" content="Staff Software Engineer with 12+ years in Android, Golang and Java backend, and healthcare software. Previously Reliance Jio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0c; --surface:#131315; --surface-2:#1a1a1d;
+    --text:#f2f2f3; --muted:#9a9aa2; --faint:#6b6b73;
+    --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
+    --brand:#7c8cff; --brand-2:#c084fc; --brand-soft:rgba(124,140,255,.14);
+    --glow-a:rgba(124,140,255,.22); --glow-b:rgba(192,132,252,.16);
+    --grid:rgba(255,255,255,.05);
+    --radius:20px; --radius-sm:12px;
+    --font:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  [data-theme="light"]{
+    --bg:#fbfbfc; --surface:#ffffff; --surface-2:#f3f3f5;
+    --text:#111114; --muted:#5f5f69; --faint:#8b8b95;
+    --line:rgba(0,0,0,.08); --line-strong:rgba(0,0,0,.15);
+    --brand:#4f5bd5; --brand-2:#9333ea; --brand-soft:rgba(79,91,213,.1);
+    --glow-a:rgba(79,91,213,.16); --glow-b:rgba(147,51,234,.1);
+    --grid:rgba(0,0,0,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--font);
+    -webkit-font-smoothing:antialiased;min-height:100vh;position:relative;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .bg::before{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(600px 400px at 15% 0%,var(--glow-a),transparent 70%),
+      radial-gradient(500px 380px at 90% 10%,var(--glow-b),transparent 70%);}
+  .bg::after{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:48px 48px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 50% at 50% 0%,#000 20%,transparent 75%);
+            mask-image:radial-gradient(ellipse 70% 50% at 50% 0%,#000 20%,transparent 75%);}
+
+  .nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;
+    display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;
+    background:color-mix(in srgb,var(--surface) 80%,transparent);
+    border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 8px 30px rgba(0,0,0,.25)}
+  .nav a,.nav button{font:500 14px var(--font);color:var(--muted);padding:7px 14px;border-radius:999px;
+    background:none;border:0;cursor:pointer;transition:.15s}
+  .nav a:hover,.nav button:hover{color:var(--text);background:var(--surface-2)}
+  .nav .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
+
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+
+  .hero{padding:150px 0 56px}
+  .avatar{position:relative;width:132px;height:132px;margin-bottom:30px;border-radius:36px;padding:3px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    box-shadow:0 18px 50px -12px var(--glow-a),0 0 0 6px var(--bg)}
+  .avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:33px;background:var(--surface-2)}
+  .avatar .dot{position:absolute;right:-6px;bottom:-6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:var(--surface);border:1px solid var(--line-strong);font-size:16px}
+
+  /* mobile highlight */
+  .feature{position:relative;border-radius:var(--radius);padding:1px;
+    background:linear-gradient(135deg,var(--brand),transparent 45%,var(--brand-2))}
+  .feature .in{border-radius:calc(var(--radius) - 1px);padding:30px;background:var(--surface);
+    background-image:radial-gradient(420px 220px at 100% 0%,var(--glow-a),transparent 70%)}
+  .feature h2{margin-bottom:10px}
+  .feature .lead{color:var(--muted);margin-bottom:22px;max-width:560px}
+  .feature .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:22px}
+  .feature .item{padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:color-mix(in srgb,var(--bg) 40%,transparent)}
+  .feature .item b{display:block;font-weight:600;font-size:15px;margin-bottom:2px}
+  .feature .item span{font-size:13.5px;color:var(--muted);line-height:1.5;display:block}
+  .badge{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 6px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface);font-size:13px;color:var(--muted);margin-bottom:22px}
+  .badge i{font-style:normal;background:var(--brand-soft);color:var(--brand);padding:2px 10px;border-radius:999px;font-weight:600;font-size:12px}
+  h1{font-size:clamp(38px,7vw,58px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:0 0 14px}
+  .grad{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:18px;color:var(--muted);max-width:580px;margin:0 0 30px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:500;font-size:15px;
+    border:1px solid var(--line-strong);background:var(--surface);transition:.15s}
+  .btn:hover{background:var(--surface-2);transform:translateY(-1px)}
+  .btn.primary{background:var(--text);color:var(--bg);border-color:transparent}
+  .btn.primary:hover{opacity:.88;background:var(--text)}
+
+  section{padding:56px 0}
+  .eyebrow{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+  h2{font-size:30px;letter-spacing:-.025em;font-weight:600;margin:0 0 22px}
+  p{margin:0 0 16px;color:var(--muted)}
+  p strong{color:var(--text);font-weight:500}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+  .stat{padding:18px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface)}
+  .stat b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  .timeline{border-left:1px solid var(--line-strong);margin-left:6px;padding-left:28px}
+  .job{position:relative;padding-bottom:34px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-34px;top:8px;width:11px;height:11px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--brand)}
+  .job .when{font:400 13px var(--mono);color:var(--faint);margin-bottom:4px}
+  .job h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.015em}
+  .job .co{color:var(--brand);font-weight:500;font-size:15px;margin-bottom:10px}
+  .job ul{margin:0;padding-left:18px;color:var(--muted)}
+  .job li{margin-bottom:6px}
+  .job li strong{color:var(--text);font-weight:500}
+
+  .skills{display:grid;gap:18px}
+  .skills h3{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;color:var(--text)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;transition:.2s;display:flex;flex-direction:column}
+  .card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .card .cover{height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    background:
+      radial-gradient(260px 120px at 30% 20%,var(--glow-a),transparent 70%),
+      radial-gradient(260px 120px at 80% 80%,var(--glow-b),transparent 70%),
+      var(--surface-2);
+    border-bottom:1px solid var(--line)}
+  .cover b{font-size:32px;font-weight:600;letter-spacing:-.03em}
+  .cover span{font:400 12px var(--mono);color:var(--faint);margin-top:2px}
+  .card .body{padding:22px;flex:1}
+  .card h3{margin:0 0 6px;font-size:18px;font-weight:600;letter-spacing:-.015em}
+  .card p{font-size:15px;margin-bottom:14px}
+  .card .tags .tag{font-size:12px;padding:3px 11px}
+
+  .edu{padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);margin-top:24px}
+  .edu b{font-weight:500}
+  .edu span{display:block;color:var(--muted);font-size:14px}
+
+  .contact{padding:32px;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--surface),var(--surface-2));text-align:center}
+  .contact h2{margin-bottom:10px}
+  .contact p{max-width:440px;margin:0 auto 22px}
+  .contact .btns{justify-content:center}
+
+  footer{padding:36px 0 60px;color:var(--faint);font-size:13px;text-align:center;font-family:var(--mono)}
+
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+  @media(max-width:560px){
+    .nav a.hide-m{display:none}
+    .stats{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<nav class="nav" aria-label="Primary">
+  <a href="#top">Home</a>
+  <a class="hide-m" href="#mobile">Mobile</a>
+  <a class="hide-m" href="#about">About</a>
+  <a href="#work">Work</a>
+  <a href="#projects">Projects</a>
+  <a class="hide-m" href="#skills">Skills</a>
+  <span class="sep"></span>
+  <button id="theme" aria-label="Toggle theme">Theme</button>
+</nav>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div class="avatar"><img src="profile.jpg" alt="Portrait of Suseendran Kandasamy" width="132" height="132"><span class="dot" aria-hidden="true">📱</span></div>
+    <div class="badge"><i>Open</i> Mobile app development · Staff-level roles</div>
+    <h1>I build <span class="grad">mobile apps</span> that millions use</h1>
+    <p class="sub">I'm Suseendran, a Staff Software Engineer at symplr with 12+ years in Android and cross-platform mobile. I've led teams shipping apps at Reliance Jio scale and now build clinical communication apps with messaging and VoIP calling for US healthcare.</p>
+    <div class="btns">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn" href="resume.pdf">Resume</a>
+      <a class="btn" href="https://www.linkedin.com/in/suseendran-kandasamy-472777253/">LinkedIn</a>
+      <a class="btn" href="https://github.com/YOUR-GITHUB-USERNAME">GitHub</a>
+    </div>
+  </div>
+
+  <section id="mobile" class="rv" style="padding-top:8px">
+    <div class="feature"><div class="in">
+      <div class="eyebrow">Specialty</div>
+      <h2>Mobile app development</h2>
+      <p class="lead">Android is where I've spent most of my career, from first commit to Play Store release. I design the app architecture, build the features, and own performance and reliability once it's live.</p>
+      <div class="grid">
+        <div class="item"><b>Native Android</b><span>Kotlin, Java, Jetpack Compose, Coroutines, Hilt, Room</span></div>
+        <div class="item"><b>Cross-platform</b><span>React Native and Flutter when one codebase fits better</span></div>
+        <div class="item"><b>Real-time apps</b><span>Messaging (RCS), audio and video calling, live bookings</span></div>
+        <div class="item"><b>Scale and quality</b><span>Offline-first design, MVVM and Clean Architecture, CI/CD releases</span></div>
+      </div>
+      <div class="tags"><span class="tag">5M+ JioMessages downloads</span><span class="tag">10M+ JioBrowser downloads</span><span class="tag">1M+ daily active users</span><span class="tag">13 years on mobile</span></div>
+    </div></div>
+  </section>
+
+  <section id="about" class="rv">
+    <div class="eyebrow">01 · About</div>
+    <h2>Introduction</h2>
+    <p>I'm an engineer with <strong>12+ years</strong> in Android (Kotlin, Java, Jetpack Compose) and backend development (Golang, Java, Spring Boot). I started in healthcare apps, spent six years at Reliance Jio on messaging, browser, calling and Web3 products, and now work on <strong>clinical communication</strong> at symplr, covering messaging and VoIP calling.</p>
+    <p>I've led teams of 5+ developers, run code reviews, and mentored juniors. I like owning problems end to end: the architecture, the API and the screen the user taps. I'm also using <strong>Claude and MCP tooling</strong> to automate repetitive engineering work.</p>
+    <div class="stats">
+      <div class="stat"><b>50M+</b><span>users on JioToken backend</span></div>
+      <div class="stat"><b>10M+</b><span>JioBrowser downloads</span></div>
+      <div class="stat"><b>5+</b><span>developers led</span></div>
+    </div>
+  </section>
+
+  <section id="work" class="rv">
+    <div class="eyebrow">02 · Work</div>
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="job">
+        <div class="when">May 2025 – Present</div>
+        <h3>Staff Software Engineer</h3>
+        <div class="co">symplr · US healthcare software</div>
+        <ul>
+          <li>Core engineer on <strong>symplr Clinical Communications</strong>, the clinical communication product for messaging and VoIP calling between care teams.</li>
+          <li>Contribute to <strong>symplr Workforce</strong>, building the Emergent Needs module in React Native.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Jan 2022 – 2025</div>
+        <h3>Lead Software Engineer, Mobile</h3>
+        <div class="co">Reliance Jio Infocomm · Bangalore</div>
+        <ul>
+          <li>Led a team of 5+ developers on high-traffic Android apps and mentored junior engineers.</li>
+          <li><strong>JioMessages:</strong> RCS messaging platform with group chat, file sharing and dual-SIM support. 5M+ downloads.</li>
+          <li><strong>JioToken (Web3):</strong> Golang backend services for 50M+ users, integrating Circle wallets, Polygon and Solana.</li>
+          <li><strong>JioSphere (JioBrowser):</strong> designed and launched the browser. 10M+ downloads and 1M+ daily active users.</li>
+          <li><strong>JioCall:</strong> video and audio calling for mobile and set-top box using Camera2, Network Service Discovery and Ktor.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Mar 2019 – Dec 2021</div>
+        <h3>Consultant, Android</h3>
+        <div class="co">Quest Global, at Reliance Jio · Bangalore</div>
+        <ul>
+          <li>Worked on Jio's Android products as a consultant before joining Jio full time.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Mar 2018 – Feb 2019</div>
+        <h3>Senior Android Developer</h3>
+        <div class="co">Curio Technologies · Bangalore</div>
+        <ul>
+          <li>Built Curio, a travel and expense management app, in Kotlin.</li>
+          <li>Added offline support with Room and SQLite, and used Coroutines and RxJava to keep the app responsive.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Jun 2015 – Feb 2018</div>
+        <h3>Senior Software Engineer</h3>
+        <div class="co">Lektrify Technologies · Bangalore</div>
+        <ul>
+          <li>Designed a lifestyle experiences app from scratch: listings, bookings and order management with Paytm and PayPal payments.</li>
+          <li>Architected the backend in Java, MySQL and MongoDB, with REST APIs for the apps.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Jul 2013 – May 2015</div>
+        <h3>Software Engineer</h3>
+        <div class="co">Mind Dots Software Systems · Bangalore</div>
+        <ul>
+          <li>Led three Android apps for <strong>mCARE</strong> (doctors, patients, diagnostic centers) with Java, MongoDB and Firebase backends.</li>
+          <li>Built the <strong>Mind Pulpy</strong> API platform integrating 30+ third-party services, secured with OAuth 2.0 and API keys.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="rv">
+    <div class="eyebrow">03 · Projects</div>
+    <h2>Selected work</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="cover"><b>5M+</b><span>downloads</span></div>
+        <div class="body">
+          <h3>JioMessages</h3>
+          <p>RCS messaging app with group chats, media and vCard sharing, dual-SIM support, and integration with native contacts and SMS.</p>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">RCS</span><span class="tag">Android</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cover"><b>50M+</b><span>users</span></div>
+        <div class="body">
+          <h3>JioToken</h3>
+          <p>Backend for a Web3 token platform: scalable Golang services, Circle wallets, and transactions on Polygon and Solana.</p>
+          <div class="tags"><span class="tag">Golang</span><span class="tag">Polygon</span><span class="tag">Solana</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cover"><b>1M+</b><span>daily active users</span></div>
+        <div class="body">
+          <h3>JioSphere (JioBrowser)</h3>
+          <p>Mobile and set-top-box browser with download manager, history, bookmarks and quick links. 10M+ downloads.</p>
+          <div class="tags"><span class="tag">Android</span><span class="tag">Kotlin</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cover"><b>Video</b><span>mobile and STB</span></div>
+        <div class="body">
+          <h3>JioCall</h3>
+          <p>Audio and video calling with tuned encoding, Camera2 integration, and contact sync via Network Service Discovery and Ktor.</p>
+          <div class="tags"><span class="tag">Camera2</span><span class="tag">Ktor</span><span class="tag">Android</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cover"><b>3 apps</b><span>one platform</span></div>
+        <div class="body">
+          <h3>mCARE</h3>
+          <p>Healthcare apps for doctors, patients and diagnostic centers with appointments, health records and referrals.</p>
+          <div class="tags"><span class="tag">Android</span><span class="tag">Java</span><span class="tag">MongoDB</span><span class="tag">Firebase</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cover"><b>30+</b><span>integrations</span></div>
+        <div class="body">
+          <h3>Mind Pulpy API Platform</h3>
+          <p>Spring-based API platform integrating payment, social and analytics services with OAuth 2.0 and API-key security.</p>
+          <div class="tags"><span class="tag">Java</span><span class="tag">Spring</span><span class="tag">OAuth 2.0</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" class="rv">
+    <div class="eyebrow">04 · Skills</div>
+    <h2>Technical skills</h2>
+    <div class="skills">
+      <div><h3>Mobile</h3><div class="tags"><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Android SDK</span><span class="tag">Jetpack Compose</span><span class="tag">Coroutines</span><span class="tag">RxJava</span><span class="tag">Hilt / Dagger</span><span class="tag">Room</span><span class="tag">Retrofit</span><span class="tag">MVVM</span><span class="tag">Clean Architecture</span><span class="tag">React Native</span><span class="tag">Flutter</span></div></div>
+      <div><h3>Backend</h3><div class="tags"><span class="tag">Golang</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">Microservices</span><span class="tag">Kafka</span><span class="tag">Redis</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Firebase</span></div></div>
+      <div><h3>Cloud and DevOps</h3><div class="tags"><span class="tag">AWS</span><span class="tag">Git</span><span class="tag">Jenkins</span><span class="tag">CI/CD</span><span class="tag">Gradle</span><span class="tag">GitLab</span><span class="tag">Bitbucket</span></div></div>
+      <div><h3>Leadership</h3><div class="tags"><span class="tag">Team leadership</span><span class="tag">Code reviews</span><span class="tag">Mentoring</span><span class="tag">Automation with Claude / MCP</span></div></div>
+    </div>
+    <div class="edu"><b>B.E. Computer Science Engineering</b><span>Jerusalem College of Engineering (Anna University), Chennai</span></div>
+  </section>
+
+  <section id="contact" class="rv">
+    <div class="contact">
+      <h2>Let's talk</h2>
+      <p>Open to conversations about staff-level engineering roles. The fastest way to reach me is email or LinkedIn.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:susee1592@gmail.com">susee1592@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/suseendran-kandasamy-472777253/">LinkedIn</a>
+        <a class="btn" href="https://github.com/YOUR-GITHUB-USERNAME">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Suseendran Kandasamy</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var root = document.documentElement, key = 'theme', saved;
+  try { saved = localStorage.getItem(key); } catch(e) {}
+  var dark = saved ? saved === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
+  function apply(){ root.setAttribute('data-theme', dark ? 'dark' : 'light'); }
+  apply();
+  document.getElementById('theme').onclick = function(){
+    dark = !dark; apply();
+    try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch(e) {}
+  };
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
